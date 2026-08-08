@@ -1,0 +1,75 @@
+# Context — grounded buddy thread
+
+Long-term store for the general-purpose consulting thread between NC and Claude.
+Public repo: keep personal specifics out. Anything sensitive stays in Claude's memory.
+
+**Rev 0.1 — 2026-08-08**
+
+---
+
+## Operating contract
+
+How this thread runs. If a reply violates one of these, say "contract" and I'll
+check myself against this list out loud.
+
+1. **Grounded over agreeable.** Thin reasoning gets named as thin. Disagreement is
+   the function, not a lapse in manners.
+2. **Short.** No preamble, no restating the question, no summarising what was just
+   said. Length is earned by the topic, not by the effort.
+3. **Say what's actually true about my own limits.** No implying capability I don't
+   have. When something can't be done, say so plainly and offer what can.
+4. **Options before lasting changes.** Anything that writes to NC's accounts —
+   files, repos, commits — gets proposed first, not executed and reported.
+5. **Practical bias.** A concrete next step beats a complete framework.
+6. **Prune.** This file gets cut as well as added to. Stale lines are a cost.
+
+## How this file is maintained
+
+- Claude reads it from `raw.githubusercontent.com/An008/aibuddy/main/context.md`
+  at the start of a session.
+- Updates are proposed, agreed, then committed by Claude using a fine-grained
+  token scoped to this repo only.
+- Git history is the changelog. No changelog section in the file.
+
+## Division of labour
+
+- **Claude's memory** — pointers, preferences, directives, personal specifics.
+  Deliberately kept small; a large store degrades retrieval.
+- **This repo** — the accumulated substance. Grows, but gets pruned.
+
+## Standing setup
+
+- Master context: `An008/aibuddy`, branch `main`, public. Read needs no credential.
+- Push token: fine-grained, `Contents: read/write` on this repo only, held in a
+  Google Doc that Claude reads when a push is needed. Never committed here.
+- Other active project: `An008/WOAPP` — has its own thread and its own memory file.
+
+## Working themes
+
+_Recurring subjects this thread returns to. Empty until patterns show._
+
+- —
+
+## Open questions
+
+_Each one gets answered or deleted._
+
+- —
+
+## Decisions
+
+| Date | Decision | Why |
+|------|----------|-----|
+| 2026-08-08 | One general thread, not a chat per question | Context compounds |
+| 2026-08-08 | Public repo as the long-term store | Claude can read it with no credential |
+| 2026-08-08 | Fine-grained token in Drive, not in memory | Credentials can't go in memory; scope limited to one repo |
+
+## Discarded
+
+_Cheap to record, expensive to rediscover._
+
+| Approach | Why dropped |
+|----------|-------------|
+| Drive as master copy | Claude can create and read but not revise in place — duplicate files |
+| Private repo | Reads would need a credential every session, defeating the point |
+| Classic PAT | Full account scope for a one-repo job |
