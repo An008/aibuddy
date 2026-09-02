@@ -3,7 +3,7 @@
 Long-term store for the general-purpose consulting thread between NC and Claude.
 Public repo: keep personal specifics out. Anything sensitive stays in Claude's memory.
 
-**Rev 0.4 — 2026-08-08**
+**Rev 0.5 — 2026-09-02**
 
 ---
 
@@ -57,8 +57,13 @@ check myself against this list out loud.
 ## Standing setup
 
 - Master context: `An008/aibuddy`, branch `main`, public. Read needs no credential.
-- Push token: fine-grained, `Contents: read/write` on this repo only, held in a
-  Google Doc that Claude reads when a push is needed. Never committed here.
+- Push token: fine-grained, `Contents: read/write`, held in a Google Doc that
+  Claude reads when a push is needed. Now scoped to `aibuddy` **and** `fitlog`.
+  Never committed here.
+- Training/nutrition log: `An008/fitlog`, file `log.md` on `main`, public.
+  `raw.githubusercontent.com/An008/fitlog/main/log.md`. NC logs by telling Claude
+  in chat; Claude appends and commits. Read it when the subject is running,
+  strength, weight, waist or macros.
 - Other active project: `An008/WOAPP` — has its own thread and its own memory file.
 
 ## Working themes
@@ -80,6 +85,7 @@ _Each one gets answered or deleted._
 | 2026-08-08 | One general thread, not a chat per question | Context compounds |
 | 2026-08-08 | Public repo as the long-term store | Claude can read it with no credential |
 | 2026-08-08 | Fine-grained token in Drive, not in memory | Credentials can't go in memory; scope limited to one repo |
+| 2026-09-02 | Separate public repo `fitlog` for training data | Keeps a high-churn log out of context.md; numbers only, nothing identifying |
 
 ## Discarded
 
